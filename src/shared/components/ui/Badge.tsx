@@ -12,18 +12,18 @@ interface BadgeProps {
 
 const variantStyles: Record<BadgeVariant, string> = {
   default: 'bg-neutral-200',
-  success: 'bg-green-100',
-  warning: 'bg-yellow-100',
-  error: 'bg-red-100',
-  info: 'bg-blue-100',
+  success: 'bg-success-100',
+  warning: 'bg-warning-100',
+  error: 'bg-error-100',
+  info: 'bg-info-100',
 };
 
 const variantTextStyles: Record<BadgeVariant, string> = {
   default: 'text-neutral-700',
-  success: 'text-green-700',
-  warning: 'text-yellow-700',
-  error: 'text-red-700',
-  info: 'text-blue-700',
+  success: 'text-success-700',
+  warning: 'text-warning-700',
+  error: 'text-error-700',
+  info: 'text-info-700',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {

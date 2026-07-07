@@ -130,10 +130,10 @@ export default function CommitmentDetailScreen() {
         <Header title={t('title')} showBack />
         <View className="flex-1 items-center justify-center p-4">
           <Text className="text-error text-center">
-            Failed to load commitment
+            {t('detail.loadError')}
           </Text>
           <Button
-            title="Try Again"
+            title={t('retry', { ns: 'common' })}
             onPress={() => router.back()}
             variant="outline"
             className="mt-4"
@@ -195,11 +195,11 @@ export default function CommitmentDetailScreen() {
                   {t(TEMPLATE_LABELS[commitment.templateType])}
                 </Text>
                 <Text className="text-sm text-neutral-500">
-                  {formatCurrency(commitment.stakeAmountCents ?? 0)} staked
+                  {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
                 </Text>
               </View>
-              <View className="bg-indigo-100 px-3 py-1 rounded-full">
-                <Text className="text-xs font-semibold text-indigo-700">
+              <View className="bg-info-100 px-3 py-1 rounded-full">
+                <Text className="text-xs font-semibold text-info-700">
                   {t('state.scheduled')}
                 </Text>
               </View>
@@ -318,7 +318,7 @@ export default function CommitmentDetailScreen() {
                 {t(TEMPLATE_LABELS[commitment.templateType])}
               </Text>
               <Text className="text-sm text-neutral-500">
-                {formatCurrency(commitment.stakeAmountCents ?? 0)} staked
+                {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
               </Text>
             </View>
             <CommitmentStatus state={commitment.state} />

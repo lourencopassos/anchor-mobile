@@ -89,7 +89,7 @@ export function ScheduleStep({
       <View className="bg-white rounded-2xl p-4 border border-neutral-200 mb-4">
         <View className="flex-row items-center justify-between mb-3">
           <View className="flex-row items-center gap-3">
-            <View className="w-10 h-10 rounded-xl bg-indigo-100 items-center justify-center">
+            <View className="w-10 h-10 rounded-xl bg-info-100 items-center justify-center">
               <Text className="text-xl">⏰</Text>
             </View>
             <View>
@@ -105,7 +105,7 @@ export function ScheduleStep({
             value={hasPreferredTime}
             onValueChange={handleTogglePreferredTime}
             trackColor={{ false: '#d4d4d4', true: '#c7d2fe' }}
-            thumbColor={hasPreferredTime ? '#6366f1' : '#f4f4f5'}
+            thumbColor={hasPreferredTime ? '#4A7C8C' : '#f4f4f5'}
           />
         </View>
 
@@ -136,7 +136,7 @@ export function ScheduleStep({
           {/* Reminder Before */}
           <View className="bg-white rounded-2xl p-4 border border-neutral-200 mb-4">
             <View className="flex-row items-center gap-3 mb-3">
-              <View className="w-10 h-10 rounded-xl bg-amber-100 items-center justify-center">
+              <View className="w-10 h-10 rounded-xl bg-warning-100 items-center justify-center">
                 <Text className="text-xl">🔔</Text>
               </View>
               <Text className="font-semibold text-neutral-800">
@@ -180,7 +180,7 @@ export function ScheduleStep({
           <View className="bg-white rounded-2xl p-4 border border-neutral-200">
             <View className="flex-row items-center justify-between">
               <View className="flex-row items-center gap-3">
-                <View className="w-10 h-10 rounded-xl bg-green-100 items-center justify-center">
+                <View className="w-10 h-10 rounded-xl bg-success-100 items-center justify-center">
                   <Text className="text-xl">📍</Text>
                 </View>
                 <View>
@@ -204,16 +204,16 @@ export function ScheduleStep({
       )}
 
       {/* Info Box */}
-      <View className="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-4">
+      <View className="mt-6 bg-gradient-to-r from-success-50 to-success-50 border border-success-100 rounded-2xl p-4">
         <View className="flex-row items-start gap-3">
           <View className="w-8 h-8 rounded-lg bg-white items-center justify-center shadow-sm">
             <Text className="text-base">💡</Text>
           </View>
           <View className="flex-1">
-            <Text className="text-green-800 font-semibold text-sm mb-1">
+            <Text className="text-success-700 font-semibold text-sm mb-1">
               {t('schedule.softEnforcement.title')}
             </Text>
-            <Text className="text-green-600 text-sm leading-5">
+            <Text className="text-success-600 text-sm leading-5">
               {t('schedule.softEnforcement.description')}
             </Text>
           </View>

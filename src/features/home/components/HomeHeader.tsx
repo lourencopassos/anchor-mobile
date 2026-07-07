@@ -87,10 +87,10 @@ export function HomeHeader({
           size="md"
         />
         <View style={styles.greetingSection}>
-          <Text style={styles.greeting} className="text-neutral-500 dark:text-neutral-400">
+          <Text style={styles.greeting} className="text-neutral-500">
             {t(greeting)}
           </Text>
-          <Text style={styles.name} className="text-neutral-900 dark:text-white">
+          <Text style={styles.name} className="text-neutral-900">
             {firstName}
           </Text>
         </View>
@@ -99,12 +99,12 @@ export function HomeHeader({
       <AnimatedPressable
         onPress={handleNotificationPress}
         style={[styles.notificationButton, bellAnimatedStyle]}
-        className="bg-neutral-100 dark:bg-neutral-800"
+        className="bg-neutral-100"
       >
         <Icon
           name={unreadCount > 0 ? 'notifications' : 'notifications-outline'}
           size="md"
-          color={unreadCount > 0 ? '#4CAF50' : '#6B7280'}
+          color={unreadCount > 0 ? '#2D5A4A' : '#78716C'}
         />
         {unreadCount > 0 && (
           <View style={styles.badge}>
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 6,
     right: 6,
-    backgroundColor: '#EF4444',
+    backgroundColor: '#B54548',
     borderRadius: 10,
     minWidth: 18,
     height: 18,

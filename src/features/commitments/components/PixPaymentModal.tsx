@@ -68,8 +68,8 @@ export function PixPaymentModal({
         </View>
 
         {/* Expiration Timer */}
-        <View className="bg-yellow-50 rounded-lg px-4 py-2 mb-4 w-full">
-          <Text className="text-center text-yellow-800 font-medium">
+        <View className="bg-warning-50 rounded-lg px-4 py-2 mb-4 w-full">
+          <Text className="text-center text-warning-700 font-medium">
             {t('payment.pixExpires', { minutes: minutesRemaining })}
           </Text>
         </View>

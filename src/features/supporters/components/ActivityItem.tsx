@@ -18,17 +18,17 @@ interface ActivityItemProps {
  */
 const ACTIVITY_STYLES: Record<string, { borderColor: string; backgroundColor: string; iconBg: string }> = {
   REACTION: {
-    borderColor: '#F59E0B', // amber
+    borderColor: '#D4A574', // amber
     backgroundColor: '#FFFBEB',
     iconBg: '#FEF3C7',
   },
   COMMENT: {
-    borderColor: '#3B82F6', // blue
+    borderColor: '#4A7C8C', // blue
     backgroundColor: '#EFF6FF',
     iconBg: '#DBEAFE',
   },
   VERIFICATION: {
-    borderColor: '#10B981', // green for verification
+    borderColor: '#2D5A4A', // green for verification
     backgroundColor: '#ECFDF5',
     iconBg: '#D1FAE5',
   },
@@ -38,9 +38,9 @@ const ACTIVITY_STYLES: Record<string, { borderColor: string; backgroundColor: st
  * Default style for unknown activity types.
  */
 const DEFAULT_STYLE = {
-  borderColor: '#9CA3AF', // gray
+  borderColor: '#A8A29E', // gray
   backgroundColor: '#F9FAFB',
-  iconBg: '#F3F4F6',
+  iconBg: '#F5F5F4',
 };
 
 /**

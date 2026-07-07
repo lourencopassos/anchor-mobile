@@ -206,7 +206,7 @@ export function PendingVerificationCard({
 
       {/* Tap hint */}
       <View style={styles.tapHint}>
-        <Text style={styles.tapHintText}>Tap to review</Text>
+        <Text style={styles.tapHintText}>{t('verification.card.tapToReview')}</Text>
         <Icon name="chevron-forward" size="xs" color="#A8A29E" />
       </View>
     </AnimatedPressable>

@@ -103,14 +103,14 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: '#E7E5E4',
   },
   filterTab: {
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginRight: 8,
     borderRadius: 16,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F5F5F4',
   },
   filterTabActive: {
     backgroundColor: '#DBEAFE',

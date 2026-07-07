@@ -1,6 +1,13 @@
 {
   "title": "Check-In",
   "checkInToday": "Check in for today",
+  "statusLabel": "Status",
+  "notesTooLong": "Max {{count}} characters",
+  "activeOnly": "Check-ins are only available for active commitments",
+  "error": {
+    "title": "Error",
+    "generic": "Something went wrong"
+  },
   "alreadyCheckedIn": "You've already checked in today",
   "pendingSync": "Pending sync",
   "status": {
@@ -21,7 +28,8 @@
   "streak": {
     "current": "Current Streak",
     "longest": "Longest Streak",
-    "days": "{{count}} days",
+    "days": "{{count}} day",
+    "days_plural": "{{count}} days",
     "personalBest": "Personal Best!"
   },
   "calendar": {

@@ -1,6 +1,13 @@
 {
   "title": "Registro",
   "checkInToday": "Registrar hoje",
+  "statusLabel": "Status",
+  "notesTooLong": "Máximo de {{count}} caracteres",
+  "activeOnly": "Registros só estão disponíveis para compromissos ativos",
+  "error": {
+    "title": "Erro",
+    "generic": "Algo deu errado"
+  },
   "alreadyCheckedIn": "Você já registrou hoje",
   "pendingSync": "Sincronização pendente",
   "status": {
@@ -21,7 +28,8 @@
   "streak": {
     "current": "Sequência Atual",
     "longest": "Maior Sequência",
-    "days": "{{count}} dias",
+    "days": "{{count}} dia",
+    "days_plural": "{{count}} dias",
     "personalBest": "Recorde Pessoal!"
   },
   "calendar": {

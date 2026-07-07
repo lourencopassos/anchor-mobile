@@ -1,5 +1,5 @@
 {
-  "title": "Custodian",
+  "title": "Money-holder",
   "summary": {
     "pendingDeposits": "Pending Deposits",
     "pendingSettlements": "Pending Settlements",
@@ -13,7 +13,7 @@
   "deposits": {
     "title": "Pending Deposits",
     "empty": "No pending deposits",
-    "emptyDescription": "You'll see deposits here when users create commitments with you as custodian.",
+    "emptyDescription": "You'll see deposits here when users create commitments with you as money-holder.",
     "status": {
       "awaitingPayment": "Awaiting Payment",
       "paymentMarked": "Payment Marked",
@@ -31,8 +31,8 @@
       "creatorNotes": "Creator Notes",
       "creatorReference": "Reference",
       "supporters": "Supporters",
-      "supporterCount_one": "{{count}} supporter",
-      "supporterCount_other": "{{count}} supporters",
+      "supporterCount": "{{count}} supporter",
+      "supporterCount_plural": "{{count}} supporters",
       "perSupporter": "each receives",
       "noSupporters": "No supporters yet",
       "distribution": "Distribution",
@@ -84,6 +84,8 @@
     },
     "detail": {
       "title": "Settlement Details",
+      "loadError": "Failed to load settlement details",
+      "unknownRecipient": "Unknown Recipient",
       "recipient": "Recipient",
       "amount": "Amount",
       "payoutDetails": "Payout Details",
@@ -114,25 +116,25 @@
   },
   "creatorDeposit": {
     "title": "Deposit Required",
-    "description": "Your commitment requires a deposit to be confirmed by your custodian.",
+    "description": "Your commitment requires a deposit to be confirmed by your money-holder.",
     "status": {
       "awaitingPayment": "Waiting for your payment",
-      "paymentMarked": "Waiting for custodian confirmation",
+      "paymentMarked": "Waiting for money-holder confirmation",
       "confirmed": "Deposit confirmed - commitment active!",
       "rejected": "Deposit rejected"
     },
     "payTo": "Pay to",
     "amount": "Amount",
     "pixKey": "PIX Key",
-    "instructions": "Transfer the amount above to your custodian and then mark as paid.",
+    "instructions": "Transfer the amount above to your money-holder and then mark as paid.",
     "markPaid": "I've Made the Payment",
     "markPaidTitle": "Confirm Payment",
     "markPaidMessage": "Have you sent {{amount}} to {{custodian}}?",
     "markPaidButton": "Yes, I've Paid",
     "referencePlaceholder": "Transaction ID (optional)",
-    "notesPlaceholder": "Notes for custodian (optional)",
-    "rejectedMessage": "Your custodian rejected the deposit. Reason: {{reason}}",
-    "contactCustodian": "Please contact your custodian for more information.",
+    "notesPlaceholder": "Notes for money-holder (optional)",
+    "rejectedMessage": "Your money-holder rejected the deposit. Reason: {{reason}}",
+    "contactCustodian": "Please contact your money-holder for more information.",
     "loadError": "Failed to load deposit status",
     "retry": "Retry",
     "redirecting": "Redirecting to commitment...",
@@ -140,14 +142,14 @@
     "cancel": "Cancel"
   },
   "wizard": {
-    "stepCustodian": "Custodian",
-    "selectCustodian": "Select a Custodian",
-    "custodianDescription": "A custodian will hold your stake and handle payouts manually. This is optional.",
+    "stepCustodian": "Money-holder",
+    "selectCustodian": "Select a Money-holder",
+    "custodianDescription": "A money-holder will hold your stake and handle payouts manually. This is optional.",
     "searchPlaceholder": "Search by email",
-    "noCustodian": "No custodian (automatic)",
-    "selectedCustodian": "Selected Custodian",
+    "noCustodian": "No money-holder (automatic)",
+    "selectedCustodian": "Selected Money-holder",
     "remove": "Remove",
-    "custodianInfo": "Your custodian will need to confirm receipt of your deposit before your commitment becomes active.",
+    "custodianInfo": "Your money-holder will need to confirm receipt of your deposit before your commitment becomes active.",
     "skipHint": "No money-holder yet? You can skip this and assign or invite one later from the commitment page."
   }
 }

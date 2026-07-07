@@ -6,6 +6,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { Icon } from './Icon';
+import { colors } from '@config/colors';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -27,7 +28,7 @@ export function StatCard({
   label,
   value,
   icon,
-  iconColor = '#4CAF50',
+  iconColor = colors.primary.DEFAULT,
   trend,
   variant = 'default',
   onPress,
@@ -55,11 +56,11 @@ export function StatCard({
     if (!trend) return null;
     switch (trend.direction) {
       case 'up':
-        return { icon: 'trending-up', color: '#10B981' };
+        return { icon: 'trending-up', color: colors.primary[400] };
       case 'down':
-        return { icon: 'trending-down', color: '#EF4444' };
+        return { icon: 'trending-down', color: colors.error.DEFAULT };
       default:
-        return { icon: 'remove', color: '#9CA3AF' };
+        return { icon: 'remove', color: colors.neutral[400] };
     }
   };
 
@@ -68,30 +69,58 @@ export function StatCard({
   const isCompact = variant === 'compact';
   const isHighlighted = variant === 'highlighted';
 
+  // Compact cards (e.g. the home 3-across StatsRow) use a vertical layout so the
+  // label gets the full card width and never truncates ("Succ..." bug).
+  if (isCompact) {
+    const compactContent = (
+      <View
+        style={[styles.container, styles.compact]}
+        className={`bg-white ${className}`}
+      >
+        <View style={[styles.iconContainerCompact, { backgroundColor: `${iconColor}15` }]}>
+          <Icon name={icon} size="sm" color={iconColor} />
+        </View>
+        <Text style={[styles.value, styles.valueCompact]} className="text-neutral-900" numberOfLines={1}>
+          {value}
+        </Text>
+        <Text style={[styles.label, styles.labelCompact, styles.labelCompactCenter]} className="text-neutral-500" numberOfLines={1}>
+          {label}
+        </Text>
+      </View>
+    );
+    if (onPress) {
+      return (
+        <AnimatedPressable onPress={onPress} onPressIn={handlePressIn} onPressOut={handlePressOut} style={animatedStyle}>
+          {compactContent}
+        </AnimatedPressable>
+      );
+    }
+    return compactContent;
+  }
+
   const content = (
     <View
       style={[
         styles.container,
         isHighlighted && styles.highlighted,
-        isCompact && styles.compact,
       ]}
-      className={`bg-white dark:bg-neutral-800 ${className}`}
+      className={`bg-white ${className}`}
     >
       <View style={[styles.iconContainer, { backgroundColor: `${iconColor}15` }]}>
-        <Icon name={icon} size={isCompact ? 'sm' : 'md'} color={iconColor} />
+        <Icon name={icon} size="md" color={iconColor} />
       </View>
       <View style={styles.content}>
         <Text
-          style={[styles.value, isCompact && styles.valueCompact]}
-          className="text-neutral-900 dark:text-white"
+          style={styles.value}
+          className="text-neutral-900"
           numberOfLines={1}
         >
           {value}
         </Text>
         <View style={styles.labelRow}>
           <Text
-            style={[styles.label, isCompact && styles.labelCompact]}
-            className="text-neutral-500 dark:text-neutral-400"
+            style={styles.label}
+            className="text-neutral-500"
             numberOfLines={1}
           >
             {label}
@@ -150,7 +179,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: colors.neutral[900],
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 3,
@@ -158,11 +187,15 @@ const styles = StyleSheet.create({
   },
   highlighted: {
     borderWidth: 2,
-    borderColor: '#4CAF50',
+    borderColor: colors.primary.DEFAULT,
   },
   compact: {
-    padding: 12,
-    borderRadius: 10,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    paddingHorizontal: 8,
+    borderRadius: 12,
   },
   iconContainer: {
     width: 40,
@@ -171,6 +204,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
+  },
+  iconContainerCompact: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  labelCompactCenter: {
+    textAlign: 'center',
+    flex: 0,
   },
   content: {
     flex: 1,

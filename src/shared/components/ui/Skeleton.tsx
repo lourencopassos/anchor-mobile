@@ -8,6 +8,7 @@ import Animated, {
   interpolate,
   Easing,
 } from 'react-native-reanimated';
+import { colors } from '@config/colors';
 
 export interface SkeletonProps {
   variant?: 'text' | 'circular' | 'rectangular' | 'card';
@@ -140,10 +141,10 @@ export function SkeletonStats({ className = '' }: { className?: string }) {
 
 const styles = StyleSheet.create({
   base: {
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.neutral[200],
     overflow: 'hidden',
   },
   shimmer: {
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.neutral[100],
   },
 });

@@ -13,15 +13,9 @@ import { Avatar } from '@/shared/components/ui/Avatar';
 import { Badge } from '@/shared/components/ui/Badge';
 import { useValidateInvitation, useClaimAccount, useRespondToInvitation } from '@/features/auth/hooks';
 import { supporterRoleKey } from '@/i18n/keyHelpers';
+import { toISODateString } from '@/shared/utils/date.utils';
 
 type ClaimStep = 'loading' | 'form' | 'invitation' | 'error';
-
-function formatDateToISO(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
 
 export default function ClaimScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
@@ -153,7 +147,7 @@ export default function ClaimScreen() {
       displayName: displayName.trim(),
       firstName: firstName.trim(),
       lastName: lastName.trim(),
-      dateOfBirth: formatDateToISO(dateOfBirth),
+      dateOfBirth: toISODateString(dateOfBirth),
       phone: phone.trim() || undefined,
     });
   };

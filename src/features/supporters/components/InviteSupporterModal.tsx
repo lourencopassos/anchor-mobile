@@ -84,7 +84,7 @@ export function InviteSupporterModal({
         {/* Header */}
         <View className="flex-row items-center justify-between px-4 py-4 border-b border-neutral-200">
           <Pressable onPress={handleClose} className="p-2">
-            <Text className="text-primary-600 text-base">Cancel</Text>
+            <Text className="text-primary-600 text-base">{t('cancel', { ns: 'common' })}</Text>
           </Pressable>
           <Text className="text-lg font-semibold text-neutral-900">
             {t('inviteModal.title')}

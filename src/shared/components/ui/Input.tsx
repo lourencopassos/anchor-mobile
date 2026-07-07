@@ -5,6 +5,7 @@ import {
   TextInput,
   TextInputProps,
 } from 'react-native';
+import { colors } from '@config/colors';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -31,7 +32,7 @@ export const Input = forwardRef<TextInput, InputProps>(
             ${props.editable === false ? 'bg-neutral-100 text-neutral-500' : ''}
             ${className}
           `}
-          placeholderTextColor="#9E9E9E"
+          placeholderTextColor={colors.neutral[400]}
           accessibilityLabel={label}
           accessibilityHint={helperText}
           {...props}

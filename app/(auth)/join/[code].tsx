@@ -14,6 +14,8 @@ import { useAuthStore } from '@/features/auth/stores/auth.store';
 import * as invitationLinksApi from '@/api/endpoints/invitation-links.api';
 import { supporterRoleKey } from '@/i18n/keyHelpers';
 import { InvitationLinkType } from '@/api/types';
+import { parseDateOnly } from '@/shared/utils/date.utils';
+import { formatCurrency } from '@/shared/utils/format.utils';
 import type { InvitationLinkContext, ClaimInvitationLinkResponse } from '@/api/types';
 
 type JoinStep = 'loading' | 'preview' | 'success' | 'error';
@@ -162,18 +164,9 @@ export default function JoinScreen() {
     router.replace(isCustodian ? '/(main)/custodian' : '/(main)/supporting');
   };
 
-  // Format currency
-  const formatCurrency = (cents: number, currency: string) => {
-    const amount = cents / 100;
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: currency,
-    }).format(amount);
-  };
-
   // Format date
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString(undefined, {
+    return parseDateOnly(dateString).toLocaleDateString(undefined, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

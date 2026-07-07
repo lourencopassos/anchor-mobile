@@ -32,6 +32,7 @@ import { Header } from '@/shared/components/layout/Header';
 import { Icon } from '@shared/components/ui/Icon';
 import { Avatar } from '@shared/components/ui/Avatar';
 import { haptics } from '@/shared/utils/haptics.utils';
+import { parseDateOnly } from '@/shared/utils/date.utils';
 import { useCheckIn } from '@/features/check-ins/hooks/useCheckIns';
 import {
   useReactions,
@@ -62,7 +63,7 @@ const STATUS_CONFIG = {
   SKIPPED: {
     icon: 'close-circle',
     color: '#78716C',
-    bg: '#F3F4F6',
+    bg: '#F5F5F4',
     translationKey: 'checkIn.status_skipped' as const,
   },
   MISSED: {
@@ -295,7 +296,7 @@ export default function CheckInDetailScreen() {
                 {t(statusConfig.translationKey)}
               </Text>
               <Text style={styles.statusDate}>
-                {new Date(checkIn.checkInDate).toLocaleDateString('en-US', {
+                {parseDateOnly(checkIn.checkInDate).toLocaleDateString('en-US', {
                   weekday: 'long',
                   month: 'long',
                   day: 'numeric',
@@ -502,7 +503,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     paddingVertical: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F5F5F4',
     borderRadius: 24,
     gap: 6,
   },
@@ -566,14 +567,14 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
+    borderTopColor: '#E7E5E4',
     gap: 12,
   },
   commentInput: {
     flex: 1,
     minHeight: 44,
     maxHeight: 100,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F5F5F4',
     borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -590,6 +591,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sendButtonDisabled: {
-    backgroundColor: '#E5E7EB',
+    backgroundColor: '#E7E5E4',
   },
 });

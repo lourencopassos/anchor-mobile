@@ -187,7 +187,7 @@ export function PendingVerificationsSection({
       {error && (
         <Pressable style={styles.errorContainer} onPress={() => refetch()}>
           <Icon name="refresh-outline" size="sm" color="#B54548" />
-          <Text style={styles.errorText}>Tap to retry</Text>
+          <Text style={styles.errorText}>{t('verification.tapToRetry')}</Text>
         </Pressable>
       )}
 

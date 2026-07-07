@@ -1,38 +1,11 @@
-import React, { createContext, useContext } from 'react';
-import { useColorScheme } from 'react-native';
-import { colors } from '@config/theme';
+import React from 'react';
 
-type ColorScheme = 'light' | 'dark';
-
-interface ThemeContextValue {
-  colorScheme: ColorScheme;
-  colors: typeof colors;
-}
-
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
-}
-
-interface ThemeProviderProps {
-  children: React.ReactNode;
-}
-
-export function ThemeProvider({ children }: ThemeProviderProps) {
-  const systemColorScheme = useColorScheme();
-  const colorScheme: ColorScheme = systemColorScheme ?? 'light';
-
-  const value: ThemeContextValue = {
-    colorScheme,
-    colors,
-  };
-
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+/**
+ * The app is light-mode only for now (a mobile-first PWA). This provider is a
+ * thin passthrough kept as a mount point for a future theming system; it no
+ * longer pulls in the stale Material palette that used to live in
+ * src/config/theme.ts. Brand tokens live in src/config/colors.js + tailwind.config.js.
+ */
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

@@ -123,7 +123,7 @@ export default function SupportersScreen() {
       <SafeScreen>
         <Header title={t('title')} showBack />
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#4CAF50" />
+          <ActivityIndicator size="large" color="#2D5A4A" />
         </View>
       </SafeScreen>
     );

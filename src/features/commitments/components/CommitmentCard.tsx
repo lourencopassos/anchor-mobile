@@ -132,7 +132,7 @@ export function CommitmentCard({ commitment, onCheckIn, variant = 'default', str
                 {t(TEMPLATE_LABELS[commitment.templateType])}
               </Text>
               <Text style={styles.gradientSubtitle}>
-                {formatCurrency(commitment.stakeAmountCents ?? 0)} staked
+                {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
               </Text>
             </View>
             {commitment.state === 'ACTIVE' && progress !== null && (
@@ -193,7 +193,7 @@ export function CommitmentCard({ commitment, onCheckIn, variant = 'default', str
               <View style={styles.stakeRow}>
                 <Icon name="wallet-outline" size="xs" color="#B87333" />
                 <Text style={styles.stakeText}>
-                  {formatCurrency(commitment.stakeAmountCents ?? 0)} staked
+                  {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
                 </Text>
               </View>
             </View>

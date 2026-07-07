@@ -7,6 +7,8 @@ import { Header } from '@/shared/components/layout/Header';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
 import { Card } from '@/shared/components/ui/Card';
+import { Toast } from '@/shared/components/ui/Toast';
+import { Text as AppText } from '@/shared/components/ui/Text';
 import { useCommitment } from '@/features/commitments/hooks/useCommitment';
 import { useSubmitCheckIn } from '@/features/check-ins/hooks/useSubmitCheckIn';
 import { useCheckInHistory } from '@/features/check-ins/hooks/useCheckInHistory';
@@ -25,6 +27,13 @@ export default function CheckInScreen() {
   // State
   const [status, setStatus] = useState<CheckInStatus>(CheckInStatus.COMPLETED);
   const [notes, setNotes] = useState('');
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  // Return to wherever the user came from (Home's Today's Focus, detail, etc.)
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/(main)/commitments');
+  };
 
   // Hooks
   const { data: commitment, isLoading: isLoadingCommitment } = useCommitment(id);
@@ -56,21 +65,25 @@ export default function CheckInScreen() {
         notes: notes.trim() || undefined,
       });
 
-      // Navigate to commitments list, show alert for offline case
       if (isOffline) {
+        // Offline check-ins sync later — tell the user explicitly.
         Alert.alert(t('success'), t('offline.message'));
+        goBack();
+        return;
       }
-      router.replace('/(main)/commitments');
+      // Show a success toast, then return to where the user came from.
+      setShowSuccess(true);
+      setTimeout(goBack, 1200);
     } catch (error) {
       Alert.alert(
-        'Error',
-        error instanceof Error ? error.message : 'Something went wrong'
+        t('error.title'),
+        error instanceof Error ? error.message : t('error.generic')
       );
     }
   };
 
   const handleBack = () => {
-    router.replace('/(main)/commitments');
+    goBack();
   };
 
   // Show loading state
@@ -113,6 +126,13 @@ export default function CheckInScreen() {
 
   return (
     <SafeScreen>
+      <Toast
+        message={t('success')}
+        type="success"
+        visible={showSuccess}
+        duration={1200}
+        onDismiss={() => setShowSuccess(false)}
+      />
       <Header title={t('title')} showBack onBackPress={handleBack} />
 
       <ScrollView className="flex-1 px-4" showsVerticalScrollIndicator={false}>
@@ -138,14 +158,14 @@ export default function CheckInScreen() {
           </View>
         )}
 
-        <Text className="text-lg text-neutral-600 mb-6">
+        <AppText variant="title" font="display" color="neutral-800" className="mb-6">
           {t('checkInToday')}
-        </Text>
+        </AppText>
 
         {/* Status Selector */}
         <View className="mb-6">
           <Text className="text-sm font-medium text-neutral-700 mb-2">
-            Status
+            {t('statusLabel')}
           </Text>
           <View className="flex-row gap-3">
             <Card
@@ -188,7 +208,7 @@ export default function CheckInScreen() {
             onChangeText={setNotes}
             multiline
             numberOfLines={4}
-            error={isNotesTooLong ? `Max ${CHECKIN.NOTES_MAX_LENGTH} characters` : undefined}
+            error={isNotesTooLong ? t('notesTooLong', { count: CHECKIN.NOTES_MAX_LENGTH }) : undefined}
           />
           <Text
             className={`text-xs mt-1 text-right ${isNotesTooLong ? 'text-error-500' : 'text-neutral-500'}`}
@@ -208,7 +228,7 @@ export default function CheckInScreen() {
         {/* Commitment not active warning */}
         {commitment && commitment.state !== 'ACTIVE' && (
           <Text className="text-sm text-warning-600 text-center mt-4">
-            Check-ins are only available for active commitments
+            {t('activeOnly')}
           </Text>
         )}
       </ScrollView>

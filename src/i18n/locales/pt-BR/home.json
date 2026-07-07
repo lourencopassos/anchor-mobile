@@ -38,7 +38,8 @@
   },
   "actions": {
     "seeAll": "Ver todos",
-    "createAnother": "Criar outro compromisso"
+    "createAnother": "Criar outro compromisso",
+    "createFirst": "Criar seu primeiro compromisso"
   },
   "community": {
     "title": "Sua Rede de Apoio",
@@ -48,7 +49,7 @@
     "noActivitySubtitle": "Atividades da sua rede aparecerão aqui",
     "viewAll": "Ver toda atividade",
     "peopleCount": "{{count}} pessoa",
-    "peopleCount_other": "{{count}} pessoas",
+    "peopleCount_plural": "{{count}} pessoas",
     "emptyTitle": "Construa Sua Rede",
     "emptySubtitle": "Aceite convites ou peça links de compromissos aos amigos"
   },
@@ -63,7 +64,7 @@
   "returnUser": {
     "title": "Bem-vindo de Volta!",
     "subtitle": "Você completou {{count}} compromisso. Pronto para outro?",
-    "subtitle_other": "Você completou {{count}} compromissos. Pronto para outro?",
+    "subtitle_plural": "Você completou {{count}} compromissos. Pronto para outro?",
     "successRate": "{{rate}}% taxa de sucesso",
     "createNew": "Iniciar Novo Compromisso",
     "viewHistory": "Ver Compromissos Anteriores"
@@ -73,7 +74,7 @@
     "checkinCompleted": "fez check-in",
     "checkinMissed": "perdeu o check-in",
     "streakMilestone": "sequência de {{count}} dia!",
-    "streakMilestone_other": "sequência de {{count}} dias!",
+    "streakMilestone_plural": "sequência de {{count}} dias!",
     "supporterJoined": "entrou como apoiador",
     "milestone": "Marco alcançado",
     "verification": "Verificou check-in",

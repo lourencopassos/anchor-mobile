@@ -291,14 +291,14 @@ export function ProgressRingWithLabel({
       <ProgressRing progress={progress} size={size} color={color} />
       <Text
         style={styles.progressLabel}
-        className="text-neutral-900 dark:text-white"
+        className="text-neutral-900"
       >
         {label}
       </Text>
       {sublabel && (
         <Text
           style={styles.progressSublabel}
-          className="text-neutral-500 dark:text-neutral-400"
+          className="text-neutral-500"
         >
           {sublabel}
         </Text>

@@ -46,8 +46,8 @@ const STATE_STYLES = {
     icon: STATE_ICONS.active,
   },
   [SupporterRelationshipState.DECLINED]: {
-    bg: '#F3F4F6',
-    text: '#4B5563',
+    bg: '#F5F5F4',
+    text: '#57534E',
     icon: STATE_ICONS.declined,
   },
   [SupporterRelationshipState.REMOVED]: {
@@ -115,7 +115,7 @@ function SupporterItem({
           />
 
           <View style={styles.infoSection}>
-            <Text style={styles.displayName} className="text-neutral-900 dark:text-white">
+            <Text style={styles.displayName} className="text-neutral-900">
               {displayLabel}
             </Text>
 
@@ -152,7 +152,7 @@ function SupporterItem({
               onPress={onResendInvite}
               variant="ghost"
               size="md"
-              color="#4CAF50"
+              color="#2D5A4A"
               accessibilityLabel={t('resend')}
             />
           )}
@@ -185,12 +185,12 @@ export function SupporterList({
     return (
       <View style={styles.emptyState}>
         <View style={styles.emptyIconContainer}>
-          <Icon name="people-outline" size="xl" color="#9CA3AF" />
+          <Icon name="people-outline" size="xl" color="#A8A29E" />
         </View>
-        <Text style={styles.emptyTitle} className="text-neutral-600 dark:text-neutral-400">
+        <Text style={styles.emptyTitle} className="text-neutral-600">
           {t('noSupporters')}
         </Text>
-        <Text style={styles.emptySubtitle} className="text-neutral-400 dark:text-neutral-500">
+        <Text style={styles.emptySubtitle} className="text-neutral-400">
           {t('inviteFirst')}
         </Text>
       </View>
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F5F5F4',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,

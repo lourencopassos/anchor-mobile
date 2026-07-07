@@ -6,11 +6,11 @@ import { formatDistanceToNow } from 'date-fns';
 export type ActivityType = 'check-in' | 'supporter' | 'milestone' | 'vote' | 'message';
 
 const ACTIVITY_ICONS = {
-  'check-in': { icon: 'checkbox-outline', color: '#10B981' },
-  supporter: { icon: 'person-add-outline', color: '#3B82F6' },
-  milestone: { icon: 'trophy-outline', color: '#F59E0B' },
-  vote: { icon: 'hand-left-outline', color: '#8B5CF6' },
-  message: { icon: 'chatbubble-outline', color: '#EC4899' },
+  'check-in': { icon: 'checkbox-outline', color: '#2D5A4A' },
+  supporter: { icon: 'person-add-outline', color: '#4A7C8C' },
+  milestone: { icon: 'trophy-outline', color: '#D4A574' },
+  vote: { icon: 'hand-left-outline', color: '#4A5568' },
+  message: { icon: 'chatbubble-outline', color: '#87A878' },
 } as const;
 
 export interface ActivityItemProps {
@@ -47,7 +47,7 @@ export function ActivityItem({
       <View style={styles.content}>
         <Text
           style={styles.title}
-          className="text-neutral-900 dark:text-white"
+          className="text-neutral-900"
           numberOfLines={1}
         >
           {title}
@@ -55,7 +55,7 @@ export function ActivityItem({
         {subtitle && (
           <Text
             style={styles.subtitle}
-            className="text-neutral-500 dark:text-neutral-400"
+            className="text-neutral-500"
             numberOfLines={1}
           >
             {subtitle}
@@ -109,13 +109,13 @@ export function ActivityFeed({
           <Text style={styles.viewAllText} className="text-primary">
             View all activity
           </Text>
-          <Icon name="chevron-forward" size="sm" color="#4CAF50" />
+          <Icon name="chevron-forward" size="sm" color="#2D5A4A" />
         </Pressable>
       )}
 
       {activities.length === 0 && (
         <View style={styles.emptyState}>
-          <Icon name="time-outline" size="lg" color="#9CA3AF" />
+          <Icon name="time-outline" size="lg" color="#A8A29E" />
           <Text style={styles.emptyText} className="text-neutral-400">
             No recent activity
           </Text>

@@ -155,12 +155,12 @@ export function PayoutStatus({ commitmentId }: PayoutStatusProps) {
       {/* Overall Status */}
       <View
         className={`rounded-lg p-3 ${
-          allPayoutsCompleted ? 'bg-green-50' : 'bg-yellow-50'
+          allPayoutsCompleted ? 'bg-success-50' : 'bg-warning-50'
         }`}
       >
         <Text
           className={`text-center font-medium ${
-            allPayoutsCompleted ? 'text-green-700' : 'text-yellow-700'
+            allPayoutsCompleted ? 'text-success-700' : 'text-warning-700'
           }`}
         >
           {allPayoutsCompleted

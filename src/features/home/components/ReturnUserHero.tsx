@@ -27,7 +27,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 // Design tokens - warm celebration palette
 const COLORS = {
   primary: '#2D5A4A',
-  trophy: '#F59E0B',
+  trophy: '#D4A574',
   text: {
     primary: '#1C1917',
     secondary: '#57534E',

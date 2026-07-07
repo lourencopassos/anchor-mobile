@@ -19,8 +19,7 @@ export default function ForgotPasswordScreen() {
 
       <View className="flex-1 justify-center">
         <Text className="text-neutral-600 mb-6">
-          Enter your email address and we'll send you a link to reset your
-          password.
+          {t('resetLinkDescription')}
         </Text>
 
         <View className="gap-4 mb-6">
@@ -32,7 +31,7 @@ export default function ForgotPasswordScreen() {
           />
         </View>
 
-        <Button title="Send Reset Link" onPress={() => {}} fullWidth />
+        <Button title={t('sendResetLink')} onPress={() => {}} fullWidth />
       </View>
     </SafeScreen>
   );

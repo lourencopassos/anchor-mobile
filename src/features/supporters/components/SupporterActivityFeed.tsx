@@ -77,7 +77,7 @@ function EmptyState() {
   return (
     <View style={styles.emptyState}>
       <View style={styles.emptyIconContainer}>
-        <Icon name="heart-outline" size="xl" color="#9CA3AF" />
+        <Icon name="heart-outline" size="xl" color="#A8A29E" />
       </View>
       <Text style={styles.emptyTitle} className="text-neutral-600">
         {t('activity.emptyTitle')}
@@ -182,7 +182,7 @@ export function SupporterActivityFeed({
 
     return (
       <View style={styles.footer}>
-        <ActivityIndicator size="small" color="#6B7280" />
+        <ActivityIndicator size="small" color="#78716C" />
       </View>
     );
   }, [isFetchingNextPage]);
@@ -196,7 +196,7 @@ export function SupporterActivityFeed({
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#6B7280" />
+        <ActivityIndicator size="large" color="#78716C" />
         <Text style={styles.loadingText} className="text-neutral-500">
           {t('activity.loading')}
         </Text>
@@ -209,7 +209,7 @@ export function SupporterActivityFeed({
     return (
       <View style={styles.errorContainer}>
         <View style={styles.errorIconContainer}>
-          <Icon name="alert-circle-outline" size="xl" color="#EF4444" />
+          <Icon name="alert-circle-outline" size="xl" color="#B54548" />
         </View>
         <Text style={styles.errorTitle} className="text-neutral-700">
           {t('activity.errorTitle')}
@@ -235,7 +235,7 @@ export function SupporterActivityFeed({
         <RefreshControl
           refreshing={isLoading}
           onRefresh={handleRefresh}
-          tintColor="#6B7280"
+          tintColor="#78716C"
         />
       }
       onEndReached={handleLoadMore}

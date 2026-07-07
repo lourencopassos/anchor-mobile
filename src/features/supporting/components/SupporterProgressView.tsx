@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import type { SupportedCommitment } from '@api/types';
 import { Icon } from '@shared/components/ui/Icon';
 import { ProgressRing } from '@shared/components/ui/ProgressRing';
+import { parseDateOnly } from '@shared/utils/date.utils';
 
 interface SupporterProgressViewProps {
   commitment: SupportedCommitment;
@@ -89,7 +90,7 @@ export function SupporterProgressView({ commitment }: SupporterProgressViewProps
           <Icon name="calendar-outline" size="xs" color="#78716C" />
           <Text style={styles.dateLabel}>{t('progress.started')}</Text>
           <Text style={styles.dateValue}>
-            {new Date(commitment.startDate).toLocaleDateString('en-US', {
+            {parseDateOnly(commitment.startDate).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
             })}
@@ -100,7 +101,7 @@ export function SupporterProgressView({ commitment }: SupporterProgressViewProps
           <Icon name="flag-outline" size="xs" color="#78716C" />
           <Text style={styles.dateLabel}>{t('progress.ends')}</Text>
           <Text style={styles.dateValue}>
-            {new Date(commitment.endDate).toLocaleDateString('en-US', {
+            {parseDateOnly(commitment.endDate).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
             })}
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#F3F4F6',
+    borderColor: '#F5F5F4',
   },
   statItem: {
     alignItems: 'center',
@@ -189,7 +190,7 @@ const styles = StyleSheet.create({
   dateDivider: {
     width: 24,
     height: 1,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: '#E7E5E4',
     marginHorizontal: 16,
   },
 });

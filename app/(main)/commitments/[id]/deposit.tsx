@@ -245,7 +245,7 @@ export default function DepositRequiredScreen() {
           <Card variant="outlined" className="mb-4">
             <Text style={styles.sectionLabel}>{t('creatorDeposit.payTo')}</Text>
             <Text style={styles.custodianName}>
-              {deposit.custodianDisplayName || 'Custodian'}
+              {deposit.custodianDisplayName || t('title')}
             </Text>
 
             {deposit.custodianPixKey && (
@@ -349,7 +349,7 @@ export default function DepositRequiredScreen() {
           <Text style={styles.modalMessage}>
             {t('creatorDeposit.markPaidMessage', {
               amount: formatCurrency(deposit.amountCents),
-              custodian: deposit.custodianDisplayName || 'your custodian',
+              custodian: deposit.custodianDisplayName || t('title'),
             })}
           </Text>
 

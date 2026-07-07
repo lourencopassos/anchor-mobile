@@ -20,19 +20,19 @@ const AUTHORITY_OPTIONS: AuthorityOption[] = [
   {
     value: 'SELF_ONLY',
     icon: '🎯',
-    accentColor: '#6366f1', // Indigo
+    accentColor: '#4A7C8C', // Indigo
     requiresSupporters: false,
   },
   {
     value: 'SINGLE_SUPPORTER',
     icon: '👤',
-    accentColor: '#f59e0b', // Amber
+    accentColor: '#D4A574', // Amber
     requiresSupporters: true,
   },
   {
     value: 'MAJORITY',
     icon: '⚖️',
-    accentColor: '#10b981', // Emerald
+    accentColor: '#2D5A4A', // Emerald
     requiresSupporters: true,
   },
   {

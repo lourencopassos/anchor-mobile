@@ -22,17 +22,17 @@ const FREQUENCY_OPTIONS: FrequencyOption[] = [
   {
     value: 'DAILY',
     icon: '📅',
-    accentColor: '#10b981', // Emerald
+    accentColor: '#2D5A4A', // Emerald
   },
   {
     value: 'TIMES_PER_WEEK',
     icon: '📆',
-    accentColor: '#6366f1', // Indigo
+    accentColor: '#4A7C8C', // Indigo
   },
   {
     value: 'TIMES_PER_MONTH',
     icon: '🗓️',
-    accentColor: '#f59e0b', // Amber
+    accentColor: '#D4A574', // Amber
   },
   {
     value: 'SPECIFIC_DAYS',
@@ -156,7 +156,7 @@ export function FrequencyStep({
           })}
         </View>
         {specificDays.length === 0 && (
-          <Text className="text-amber-600 text-xs mt-2">
+          <Text className="text-warning-600 text-xs mt-2">
             ⚠️ {t('frequency.selectAtLeastOne')}
           </Text>
         )}
@@ -253,16 +253,16 @@ export function FrequencyStep({
       {renderSpecificDaysSelector()}
 
       {/* Info Box */}
-      <View className="mt-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-4">
+      <View className="mt-6 bg-gradient-to-r from-info-50 to-info-50 border border-info-100 rounded-2xl p-4">
         <View className="flex-row items-start gap-3">
           <View className="w-8 h-8 rounded-lg bg-white items-center justify-center shadow-sm">
             <Text className="text-base">💡</Text>
           </View>
           <View className="flex-1">
-            <Text className="text-blue-800 font-semibold text-sm mb-1">
+            <Text className="text-info-700 font-semibold text-sm mb-1">
               {t('frequency.makeUpInfo.title')}
             </Text>
-            <Text className="text-blue-600 text-sm leading-5">
+            <Text className="text-info-600 text-sm leading-5">
               {t('frequency.makeUpInfo.description')}
             </Text>
           </View>
@@ -271,8 +271,8 @@ export function FrequencyStep({
 
       {/* Lock Warning */}
       <View className="mt-3 flex-row items-center gap-2 px-2">
-        <Text className="text-amber-600 text-xs">🔒</Text>
-        <Text className="text-amber-600 text-xs">
+        <Text className="text-warning-600 text-xs">🔒</Text>
+        <Text className="text-warning-600 text-xs">
           {t('frequency.lockedWarning')}
         </Text>
       </View>

@@ -48,7 +48,7 @@ export function MotivationStep({
           <Text
             className={`
               text-xs font-medium
-              ${remainingChars < 50 ? 'text-amber-500' : 'text-neutral-400'}
+              ${remainingChars < 50 ? 'text-warning-500' : 'text-neutral-400'}
             `}
           >
             {remainingChars}
@@ -57,16 +57,16 @@ export function MotivationStep({
       </View>
 
       {/* Benefits Box */}
-      <View className="mt-6 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-2xl p-4">
+      <View className="mt-6 bg-gradient-to-r from-primary-50 to-accent-cream border border-primary-200 rounded-2xl p-4">
         <View className="flex-row items-start gap-3">
           <View className="w-8 h-8 rounded-lg bg-white items-center justify-center shadow-sm">
-            <Text className="text-base">💜</Text>
+            <Text className="text-base">🌱</Text>
           </View>
           <View className="flex-1">
-            <Text className="text-purple-800 font-semibold text-sm mb-1">
+            <Text className="text-primary-800 font-semibold text-sm mb-1">
               {t('motivation.benefits.title')}
             </Text>
-            <Text className="text-purple-600 text-sm leading-5">
+            <Text className="text-primary-600 text-sm leading-5">
               {t('motivation.benefits.description')}
             </Text>
           </View>

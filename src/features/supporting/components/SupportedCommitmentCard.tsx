@@ -41,18 +41,20 @@ const TEMPLATE_ICONS: Record<string, string> = {
   CUSTOM: 'sparkles-outline',
 };
 
+// Brand role palette — consistent with getRoleBadgeVariant on claim/join:
+// verifier=success, encourager=warning, observer=info.
 const ROLE_COLORS = {
   [SupporterRole.OBSERVER]: {
-    bg: '#DBEAFE',
-    text: '#1D4ED8',
+    bg: '#D9E8EC',
+    text: '#30505A',
   },
   [SupporterRole.ENCOURAGER]: {
-    bg: '#D1FAE5',
-    text: '#047857',
+    bg: '#F9EDE0',
+    text: '#9A5F2A',
   },
   [SupporterRole.VERIFIER]: {
-    bg: '#EDE9FE',
-    text: '#6D28D9',
+    bg: '#D1E0DA',
+    text: '#1F4034',
   },
 };
 
@@ -238,7 +240,7 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 16,
   },
   accentBorderPending: {
-    backgroundColor: '#F59E0B', // Amber for pending invites
+    backgroundColor: '#D4A574', // Amber for pending invites
   },
   pendingBanner: {
     flexDirection: 'row',
@@ -269,13 +271,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D6D3D1',
     backgroundColor: '#FFFFFF',
   },
   declineButtonText: {
     fontSize: 13,
     fontFamily: 'PlusJakartaSans_500Medium',
-    color: '#6B7280',
+    color: '#78716C',
   },
   acceptButton: {
     flexDirection: 'row',

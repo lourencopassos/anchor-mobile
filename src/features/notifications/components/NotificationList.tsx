@@ -79,7 +79,7 @@ export function NotificationList() {
         <RefreshControl
           refreshing={isRefetching}
           onRefresh={refetch}
-          tintColor="#6366f1"
+          tintColor="#4A7C8C"
         />
       }
       contentContainerStyle={notifications.length === 0 ? { flex: 1 } : undefined}

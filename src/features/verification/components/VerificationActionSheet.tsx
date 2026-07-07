@@ -235,7 +235,7 @@ export function VerificationActionSheet({
             hitSlop={12}
           >
             <Text style={styles.closeText}>
-              {showDisputeInput ? 'Back' : 'Cancel'}
+              {showDisputeInput ? t('back', { ns: 'common' }) : t('cancel', { ns: 'common' })}
             </Text>
           </Pressable>
           <Text style={styles.headerTitle}>
@@ -298,7 +298,7 @@ export function VerificationActionSheet({
             {/* Notes */}
             {verification.notes && (
               <View style={styles.notesSection}>
-                <Text style={styles.notesLabel}>Notes from check-in:</Text>
+                <Text style={styles.notesLabel}>{t('verification.sheet.notesLabel')}</Text>
                 <Text style={styles.notesContent}>{verification.notes}</Text>
               </View>
             )}

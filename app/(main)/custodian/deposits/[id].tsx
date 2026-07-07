@@ -563,7 +563,7 @@ function getInitials(name?: string): string {
 }
 
 function getAvatarColor(seed: string): string {
-  const colors = ['#4A7C8C', '#87A878', '#B87333', '#6366f1', '#ec4899', '#8b5cf6'];
+  const colors = ['#4A7C8C', '#87A878', '#B87333', '#4A7C8C', '#ec4899', '#87A878'];
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = seed.charCodeAt(i) + ((hash << 5) - hash);

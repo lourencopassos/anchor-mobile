@@ -6,6 +6,7 @@ import {
   Pressable,
   TouchableOpacity,
   TextInput,
+  Alert,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -17,6 +18,7 @@ import { Card } from "@/shared/components/ui/Card";
 import { Button } from "@/shared/components/ui/Button";
 import { Modal } from "@/shared/components/ui/Modal";
 import { DatePickerButton } from "@/shared/components/ui/DatePickerButton";
+import { toISODateString, parseDateOnly } from "@/shared/utils/date.utils";
 import { TemplateSelector } from "@/features/commitments/components/TemplateSelector";
 import {
   CpfInput,
@@ -188,8 +190,22 @@ export default function CreateCommitmentScreen() {
   };
 
   const handleCancel = () => {
-    resetWizard();
-    router.replace("/(main)/commitments");
+    // Confirm before discarding a partially-filled wizard (one tap used to wipe it).
+    Alert.alert(
+      t("wizard.discardTitle"),
+      t("wizard.discardMessage"),
+      [
+        { text: t("wizard.keepEditing"), style: "cancel" },
+        {
+          text: t("wizard.discardConfirm"),
+          style: "destructive",
+          onPress: () => {
+            resetWizard();
+            router.replace("/(main)/commitments");
+          },
+        },
+      ]
+    );
   };
 
   const renderStepContent = () => {
@@ -213,11 +229,11 @@ export default function CreateCommitmentScreen() {
         today.setHours(0, 0, 0, 0);
 
         const startDateValue = wizardData.startDate
-          ? new Date(wizardData.startDate)
+          ? parseDateOnly(wizardData.startDate)
           : null;
 
         const endDateValue = wizardData.endDate
-          ? new Date(wizardData.endDate)
+          ? parseDateOnly(wizardData.endDate)
           : null;
 
         // Minimum end date is day after start date (or tomorrow if no start)
@@ -235,7 +251,7 @@ export default function CreateCommitmentScreen() {
                 label={t("wizard.startDate")}
                 value={startDateValue}
                 onChange={(date) => {
-                  const dateStr = date.toISOString().split("T")[0];
+                  const dateStr = toISODateString(date);
                   updateWizardData({ startDate: dateStr });
                   // Clear end date if it's now invalid (before new start date)
                   if (endDateValue && date >= endDateValue) {
@@ -252,7 +268,7 @@ export default function CreateCommitmentScreen() {
                 label={t("wizard.endDate")}
                 value={endDateValue}
                 onChange={(date) => {
-                  const dateStr = date.toISOString().split("T")[0];
+                  const dateStr = toISODateString(date);
                   updateWizardData({ endDate: dateStr });
                 }}
                 placeholder={t("wizard.selectEndDate")}
@@ -323,7 +339,9 @@ export default function CreateCommitmentScreen() {
         const isBrLocale = isBrazilianLocale();
         const currencySymbol = getCurrencySymbol();
         const minStake = isBrLocale ? 2500 : 500; // R$25 or $5
-        const maxStake = isBrLocale ? 500000 : 100000; // R$5000 or $1000
+        // Backend hard-caps stake at STAKE_CONSTRAINTS.MAX_AMOUNT_CENTS (100000).
+        // Keep the UI max in sync so users can't pick an amount the API rejects.
+        const maxStake = 100000; // R$1000 or $1000
 
         // Preset amounts based on i18n language
         const presetAmounts = isBrLocale
@@ -701,7 +719,7 @@ export default function CreateCommitmentScreen() {
                 {/* Custodian (Closed Alpha) */}
                 {wizardData.custodianEmail && (
                   <View className="flex-row justify-between">
-                    <Text className="text-neutral-600">Custodian</Text>
+                    <Text className="text-neutral-600">{t('title', { ns: 'custodian' })}</Text>
                     <Text className="text-neutral-900 font-medium">
                       {wizardData.custodianEmail}
                     </Text>
@@ -737,6 +755,24 @@ export default function CreateCommitmentScreen() {
           </TouchableOpacity>
         }
       />
+
+      {/* Step progress indicator */}
+      <View className="pt-1 pb-3">
+        <View className="flex-row items-center justify-between mb-2">
+          <Text className="text-xs font-semibold text-neutral-500">
+            {t("wizard.stepProgress", { current: currentStep, total: totalSteps })}
+          </Text>
+          <Text className="text-xs font-semibold text-primary-600">
+            {Math.round((currentStep / totalSteps) * 100)}%
+          </Text>
+        </View>
+        <View className="h-1.5 bg-neutral-200 rounded-full overflow-hidden">
+          <View
+            className="h-full bg-primary-500 rounded-full"
+            style={{ width: `${(currentStep / totalSteps) * 100}%` }}
+          />
+        </View>
+      </View>
 
       <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
         {renderStepContent()}

@@ -207,7 +207,7 @@ function SupporterInvite({ commitmentId }: { commitmentId: string | undefined })
           {t('invite.activeLinks')}
         </Text>
         {isLoading ? (
-          <ActivityIndicator color="#4CAF50" />
+          <ActivityIndicator color="#2D5A4A" />
         ) : activeLinks.length === 0 ? (
           <Text className="text-neutral-500 text-sm">{t('invite.noLinks')}</Text>
         ) : (
@@ -319,7 +319,7 @@ function CustodianInvite({
         />
       ) : (
         <View className="gap-3">
-          {isLoading && <ActivityIndicator color="#4CAF50" />}
+          {isLoading && <ActivityIndicator color="#2D5A4A" />}
           {custodianLinks.map((link) => (
             <LinkCard key={link.id} link={link} commitmentId={commitmentId} showRole={false} />
           ))}

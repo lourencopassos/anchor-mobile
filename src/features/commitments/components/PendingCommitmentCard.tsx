@@ -71,38 +71,38 @@ export function PendingCommitmentCard({ commitment }: PendingCommitmentCardProps
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       style={animatedStyle}
-      className="bg-amber-50 dark:bg-amber-900/20 rounded-2xl p-4 mb-3 border border-amber-200 dark:border-amber-800"
+      className="bg-warning-50 rounded-2xl p-4 mb-3 border border-warning-100"
     >
       <View style={styles.header}>
         <View style={styles.iconContainer}>
           <Icon
             name={TEMPLATE_ICONS[commitment.templateType] || 'flag-outline'}
             size="md"
-            color="#D97706"
+            color="#B87333"
           />
         </View>
         <View style={styles.content}>
-          <Text className="text-lg font-semibold text-neutral-900 dark:text-white">
+          <Text className="text-lg font-semibold text-neutral-900">
             {t(TEMPLATE_LABELS[commitment.templateType])}
           </Text>
-          <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          <Text className="text-sm text-neutral-500">
             {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
           </Text>
         </View>
         <View style={styles.badge}>
-          <Icon name="time-outline" size="xs" color="#D97706" />
+          <Icon name="time-outline" size="xs" color="#B87333" />
           <Text style={styles.badgeText}>{t('state.pending_payment')}</Text>
         </View>
       </View>
 
       <View style={styles.footer}>
         <View style={styles.infoRow}>
-          <Icon name="alert-circle-outline" size="sm" color="#D97706" />
-          <Text className="text-sm text-amber-700 dark:text-amber-400 ml-2">
+          <Icon name="alert-circle-outline" size="sm" color="#B87333" />
+          <Text className="text-sm text-warning-700 ml-2">
             {t('pending.completePayment')}
           </Text>
         </View>
-        <Icon name="chevron-forward" size="sm" color="#D97706" />
+        <Icon name="chevron-forward" size="sm" color="#B87333" />
       </View>
     </AnimatedPressable>
   );
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#D97706',
+    color: '#B87333',
   },
   footer: {
     flexDirection: 'row',

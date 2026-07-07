@@ -7,37 +7,39 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { haptics } from '@/shared/utils/haptics.utils';
+import { colors } from '@config/colors';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
+const g = colors.gradient;
 const VARIANTS = {
   success: {
-    colors: ['#10B981', '#059669'] as const,
+    colors: [g['success-from'], g['success-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
   warning: {
-    colors: ['#F59E0B', '#D97706'] as const,
+    colors: [g['warning-from'], g['warning-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
   danger: {
-    colors: ['#EF4444', '#DC2626'] as const,
+    colors: [g['danger-from'], g['danger-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
   primary: {
-    colors: ['#6366F1', '#4F46E5'] as const,
+    colors: [g['primary-from'], g['primary-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
   neutral: {
-    colors: ['#6B7280', '#4B5563'] as const,
+    colors: [g['neutral-from'], g['neutral-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
   accent: {
-    colors: ['#8B5CF6', '#7C3AED'] as const,
+    colors: [g['sage-from'], g['sage-to']] as const,
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
   },
@@ -135,12 +137,12 @@ export function GradientCardLight({
   contentClassName = '',
 }: Omit<GradientCardProps, 'style'>) {
   const variantColors = {
-    success: ['rgba(16, 185, 129, 0.1)', 'rgba(5, 150, 105, 0.15)'],
-    warning: ['rgba(245, 158, 11, 0.1)', 'rgba(217, 119, 6, 0.15)'],
-    danger: ['rgba(239, 68, 68, 0.1)', 'rgba(220, 38, 38, 0.15)'],
-    primary: ['rgba(99, 102, 241, 0.1)', 'rgba(79, 70, 229, 0.15)'],
-    neutral: ['rgba(107, 114, 128, 0.1)', 'rgba(75, 85, 99, 0.15)'],
-    accent: ['rgba(139, 92, 246, 0.1)', 'rgba(124, 58, 237, 0.15)'],
+    success: ['rgba(45, 90, 74, 0.1)', 'rgba(31, 64, 52, 0.15)'],
+    warning: ['rgba(212, 165, 116, 0.12)', 'rgba(184, 115, 51, 0.16)'],
+    danger: ['rgba(181, 69, 72, 0.1)', 'rgba(154, 58, 61, 0.15)'],
+    primary: ['rgba(45, 90, 74, 0.1)', 'rgba(24, 51, 41, 0.15)'],
+    neutral: ['rgba(87, 83, 78, 0.1)', 'rgba(68, 64, 60, 0.15)'],
+    accent: ['rgba(135, 168, 120, 0.12)', 'rgba(107, 139, 94, 0.16)'],
   } as const;
 
   return (
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
   container: {
     borderRadius: 16,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: colors.neutral[900],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,

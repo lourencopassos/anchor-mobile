@@ -26,6 +26,7 @@ import { I18nProvider } from '@/providers/I18nProvider';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { NotificationProvider } from '@/providers/NotificationProvider';
 import { ErrorBoundary } from '@/shared/components/feedback/ErrorBoundary';
+import { AppShell } from '@/shared/components/layout/AppShell';
 
 // Keep splash screen visible while loading fonts
 SplashScreen.preventAutoHideAsync();
@@ -167,11 +168,13 @@ export default function RootLayout() {
               <AuthProvider>
                 <NotificationProvider>
                   <DeepLinkHandler />
-                  <Stack screenOptions={{ headerShown: false }}>
-                    <Stack.Screen name="index" />
-                    <Stack.Screen name="(auth)" />
-                    <Stack.Screen name="(main)" />
-                  </Stack>
+                  <AppShell>
+                    <Stack screenOptions={{ headerShown: false }}>
+                      <Stack.Screen name="index" />
+                      <Stack.Screen name="(auth)" />
+                      <Stack.Screen name="(main)" />
+                    </Stack>
+                  </AppShell>
                   <StatusBar style="auto" />
                 </NotificationProvider>
               </AuthProvider>

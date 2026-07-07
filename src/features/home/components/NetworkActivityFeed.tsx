@@ -29,7 +29,7 @@ const COLORS = {
   activity: {
     checkIn: '#2D5A4A',
     missed: '#B54548',
-    streak: '#F59E0B',
+    streak: '#D4A574',
     completed: '#4D8670',
   },
 };

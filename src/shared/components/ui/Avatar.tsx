@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { Icon } from './Icon';
+import { colors } from '@config/colors';
 
 const SIZES = {
   xs: { container: 24, text: 10, badge: 10, badgeIcon: 8 },
@@ -10,17 +11,18 @@ const SIZES = {
   xl: { container: 64, text: 20, badge: 22, badgeIcon: 16 },
 } as const;
 
+// Brand-harmonious deterministic avatar palette (all pass contrast for white initials)
 const COLORS = [
-  '#4CAF50', // Green
-  '#2196F3', // Blue
-  '#9C27B0', // Purple
-  '#FF5722', // Deep Orange
-  '#00BCD4', // Cyan
-  '#795548', // Brown
-  '#607D8B', // Blue Grey
-  '#E91E63', // Pink
-  '#3F51B5', // Indigo
-  '#009688', // Teal
+  colors.primary.DEFAULT, // Forest green
+  colors.info.DEFAULT, // Teal-blue
+  colors.accent.copper, // Copper
+  colors.gradient['sage-to'], // Sage
+  colors.accent.indigo, // Slate indigo
+  colors.error.DEFAULT, // Terracotta
+  colors.neutral[600], // Warm gray
+  colors.primary[400], // Light forest
+  colors.warning[700], // Bronze
+  colors.info[700], // Deep teal
 ];
 
 function getColorFromName(name: string): string {
@@ -130,9 +132,9 @@ export function Avatar({
               height: dimensions.badge * 0.6,
               borderRadius: dimensions.badge * 0.3,
               backgroundColor:
-                status === 'online' ? '#10B981' :
-                status === 'away' ? '#F59E0B' :
-                '#9CA3AF',
+                status === 'online' ? colors.primary[400] :
+                status === 'away' ? colors.warning.DEFAULT :
+                colors.neutral[400],
               bottom: 0,
               right: 0,
             },

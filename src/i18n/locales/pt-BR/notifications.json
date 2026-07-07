@@ -3,9 +3,8 @@
   "markAllRead": "Marcar todas como lidas",
   "noNotifications": "Nenhuma notificação ainda",
   "unread": "{{count}} não lidas",
-  "unreadCount": "{{count}} não lidas",
-  "unreadCount_one": "{{count}} não lida",
-  "unreadCount_other": "{{count}} não lidas",
+  "unreadCount": "{{count}} não lida",
+  "unreadCount_plural": "{{count}} não lidas",
   "empty": "Sem notificações",
   "emptyDescription": "Você verá suas notificações aqui quando tiver compromissos ativos",
   "types": {

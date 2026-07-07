@@ -8,13 +8,7 @@ import { Input } from '@/shared/components/ui/Input';
 import { DatePickerButton } from '@/shared/components/ui/DatePickerButton';
 import { Header } from '@/shared/components/layout/Header';
 import { useRegister } from '@/features/auth/hooks';
-
-function formatDateToISO(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { toISODateString } from '@/shared/utils/date.utils';
 
 export default function RegisterScreen() {
   const { t } = useTranslation('auth');
@@ -77,7 +71,7 @@ export default function RegisterScreen() {
       password,
       firstName: firstName.trim(),
       lastName: lastName.trim(),
-      dateOfBirth: formatDateToISO(dateOfBirth),
+      dateOfBirth: toISODateString(dateOfBirth),
       phone: phone.trim() || undefined,
     });
   };

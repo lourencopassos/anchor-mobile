@@ -4,6 +4,7 @@ import { usePendingCheckInsStore } from '../stores/pending-checkins.store';
 import * as checkInsApi from '@api/endpoints/check-ins.api';
 import { CHECKINS_QUERY_KEY } from './useCheckIns';
 import { COMMITMENTS_QUERY_KEY } from '@/features/commitments/hooks/useCommitments';
+import { toISODateString } from '@/shared/utils/date.utils';
 import type { CheckIn, SubmitCheckInRequest } from '@api/types';
 
 /**
@@ -29,7 +30,7 @@ export function useSubmitCheckIn() {
           commitmentId: request.commitmentId,
           cycleId: '', // Unknown until synced
           userId: '', // Unknown until synced
-          checkInDate: new Date().toISOString().split('T')[0],
+          checkInDate: toISODateString(new Date()),
           status: request.status,
           evidenceType: request.evidenceType,
           notes: request.notes || null,

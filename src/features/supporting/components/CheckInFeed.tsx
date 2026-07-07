@@ -33,7 +33,7 @@ const STATUS_STYLES: Record<string, { icon: string; color: string; bg: string }>
   SKIPPED: {
     icon: 'close-circle',
     color: '#78716C',
-    bg: '#F3F4F6',
+    bg: '#F5F5F4',
   },
   MISSED: {
     icon: 'alert-circle',
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F5F5F4',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,

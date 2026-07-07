@@ -18,6 +18,33 @@ function getLocale() {
 }
 
 /**
+ * Convert a Date into a local-calendar date-only string (`YYYY-MM-DD`).
+ *
+ * Use this instead of `date.toISOString().split('T')[0]` whenever a calendar
+ * date is serialized for the API. `toISOString()` converts to UTC first, which
+ * shifts the day backward in positive-offset timezones. Building the string
+ * from the local components keeps the day the user actually picked.
+ */
+export function toISODateString(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Parse a date-only string (`YYYY-MM-DD`) into a Date at LOCAL midnight.
+ *
+ * Use this instead of `new Date("YYYY-MM-DD")` for calendar dates: the native
+ * constructor parses date-only strings as UTC midnight, which renders as the
+ * previous day in negative-offset timezones (e.g. Brazil/US). `parseISO` treats
+ * a date-only string as local time. It also safely handles full ISO datetimes.
+ */
+export function parseDateOnly(dateString: string): Date {
+  return parseISO(dateString);
+}
+
+/**
  * Format a date string to a readable format
  */
 export function formatDate(dateString: string, formatStr = 'PPP'): string {

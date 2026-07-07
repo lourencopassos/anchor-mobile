@@ -35,7 +35,7 @@ const COLORS = {
     muted: '#78716C',
   },
   progress: {
-    track: '#E5E7EB',
+    track: '#E7E5E4',
     active: '#2D5A4A',
     completed: '#4D8670',
   },

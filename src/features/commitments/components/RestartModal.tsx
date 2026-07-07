@@ -6,6 +6,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { DatePickerButton } from '@/shared/components/ui/DatePickerButton';
 import { Card } from '@/shared/components/ui/Card';
 import { formatCurrency } from '@/shared/utils/format.utils';
+import { toISODateString } from '@/shared/utils/date.utils';
 import { useRestartCommitment } from '../hooks';
 import type { RecoveryMode, Commitment } from '@api/types';
 import type { FrequencyType, DayOfWeek } from '@api/types/commitment.types';
@@ -152,8 +153,8 @@ export function RestartModal({
 
       await restartMutation.mutateAsync({
         recoveryMode: selectedMode,
-        newStartDate: startDate.toISOString().split('T')[0],
-        newEndDate: endDate.toISOString().split('T')[0],
+        newStartDate: toISODateString(startDate),
+        newEndDate: toISODateString(endDate),
         newStakeAmountCents: selectedOption?.requiresNewStake ? stakeAmount : undefined,
         newFrequencyConfig,
       });

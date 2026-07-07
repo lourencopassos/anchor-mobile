@@ -41,18 +41,18 @@ const COLORS = {
   // Future milestone
   future: {
     dot: 'transparent',
-    dotBorder: '#D1D5DB',
-    line: '#E5E7EB',
-    text: '#9CA3AF',
-    dateText: '#9CA3AF',
+    dotBorder: '#D6D3D1',
+    line: '#E7E5E4',
+    text: '#A8A29E',
+    dateText: '#A8A29E',
   },
-  // Future commitment (indigo theme)
+  // Future commitment (brand info theme)
   futureCommitment: {
-    dot: '#6366F1',
-    dotBorder: '#6366F1',
-    glow: 'rgba(99, 102, 241, 0.3)',
-    text: '#6366F1',
-    dateText: '#6366F1',
+    dot: '#4A7C8C',
+    dotBorder: '#4A7C8C',
+    glow: 'rgba(74, 124, 140, 0.3)',
+    text: '#4A7C8C',
+    dateText: '#4A7C8C',
   },
 };
 

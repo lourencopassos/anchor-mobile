@@ -14,7 +14,6 @@ import {
   Text,
   FlatList,
   RefreshControl,
-  ActivityIndicator,
   Pressable,
   StyleSheet,
 } from 'react-native';
@@ -22,6 +21,8 @@ import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeScreen } from '@/shared/components/layout/SafeScreen';
 import { Header } from '@/shared/components/layout/Header';
+import { Toast } from '@/shared/components/ui/Toast';
+import { SkeletonCard } from '@/shared/components/ui/Skeleton';
 import { useSupportedCommitments, useAcceptInvite, useDeclineInvite } from '@/features/supporting/hooks';
 import { SupportedCommitmentCard } from '@/features/supporting/components';
 import { PendingVerificationsSection } from '@/features/verification';
@@ -71,6 +72,7 @@ export default function SupportingScreen() {
   const { t } = useTranslation('supporting');
   const [filter, setFilter] = useState<FilterOption>('all');
   const [refreshing, setRefreshing] = useState(false);
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
   const { data, isLoading, refetch } = useSupportedCommitments(
     filter as SupportedCommitmentFilter
@@ -86,12 +88,18 @@ export default function SupportingScreen() {
   }, [refetch]);
 
   const handleAcceptInvite = useCallback((supporterId: string) => {
-    acceptInvite.mutate(supporterId);
-  }, [acceptInvite]);
+    acceptInvite.mutate(supporterId, {
+      onSuccess: () => setToast({ message: t('card.accepted'), type: 'success' }),
+      onError: () => setToast({ message: t('card.actionError'), type: 'error' }),
+    });
+  }, [acceptInvite, t]);
 
   const handleDeclineInvite = useCallback((supporterId: string) => {
-    declineInvite.mutate(supporterId);
-  }, [declineInvite]);
+    declineInvite.mutate(supporterId, {
+      onSuccess: () => setToast({ message: t('card.declined'), type: 'success' }),
+      onError: () => setToast({ message: t('card.actionError'), type: 'error' }),
+    });
+  }, [declineInvite, t]);
 
   const renderItem = useCallback(
     ({ item }: { item: SupportedCommitment }) => (
@@ -110,8 +118,10 @@ export default function SupportingScreen() {
     return (
       <SafeScreen>
         <Header title={t('title')} showBack />
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#4A7C8C" />
+        <View style={{ paddingTop: 16, gap: 12 }}>
+          <SkeletonCard />
+          <SkeletonCard />
+          <SkeletonCard />
         </View>
       </SafeScreen>
     );
@@ -119,6 +129,12 @@ export default function SupportingScreen() {
 
   return (
     <SafeScreen>
+      <Toast
+        message={toast?.message ?? ''}
+        type={toast?.type ?? 'success'}
+        visible={!!toast}
+        onDismiss={() => setToast(null)}
+      />
       <Header title={t('title')} showBack />
 
       <View style={styles.filterContainer}>

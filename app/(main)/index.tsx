@@ -402,7 +402,10 @@ export default function HomeScreen() {
 
             {activeCommitments.length < 3 && (
               <Animated.View entering={FadeInDown.delay(600)}>
-                <AddCommitmentButton onPress={handleCreateCommitment} />
+                <AddCommitmentButton
+                  onPress={handleCreateCommitment}
+                  isFirst={activeCommitments.length === 0 && pendingCommitments.length === 0}
+                />
               </Animated.View>
             )}
           </>
@@ -512,7 +515,7 @@ function FeatureHighlight({
 }
 
 // Add more commitment button (dashed)
-function AddCommitmentButton({ onPress }: { onPress: () => void }) {
+function AddCommitmentButton({ onPress, isFirst }: { onPress: () => void; isFirst?: boolean }) {
   const { t } = useTranslation('home');
   const scale = useSharedValue(1);
 
@@ -539,7 +542,7 @@ function AddCommitmentButton({ onPress }: { onPress: () => void }) {
       <View style={styles.addMoreIconContainer}>
         <Icon name="add" size="sm" color={COLORS.primary} />
       </View>
-      <Text style={styles.addMoreText}>{t('actions.createAnother')}</Text>
+      <Text style={styles.addMoreText}>{t(isFirst ? 'actions.createFirst' : 'actions.createAnother')}</Text>
     </AnimatedPressable>
   );
 }

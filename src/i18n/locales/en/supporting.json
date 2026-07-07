@@ -11,10 +11,13 @@
   },
   "card": {
     "daysRemaining": "{{count}} day left",
-    "daysRemaining_other": "{{count}} days left",
+    "daysRemaining_plural": "{{count}} days left",
     "pendingInvite": "Invitation pending",
     "accept": "Accept",
-    "decline": "Decline"
+    "decline": "Decline",
+    "accepted": "Invitation accepted",
+    "declined": "Invitation declined",
+    "actionError": "Something went wrong. Please try again."
   },
   "role": {
     "observer": "Observer",
@@ -65,6 +68,7 @@
       "deadline": "Review by",
       "timeLeft": "{{hours}}h left",
       "urgent": "Urgent",
+      "tapToReview": "Tap to review",
       "evidence": {
         "self_report": "Self-reported",
         "photo": "Photo evidence",
@@ -88,7 +92,8 @@
       "skipTitle": "Skip Verification",
       "skipMessage": "Skipping won't affect this check-in. If no one verifies within 48 hours, it will auto-verify.",
       "reasonPlaceholder": "Why are you disputing this check-in?",
-      "reasonRequired": "Please provide a reason for disputing"
+      "reasonRequired": "Please provide a reason for disputing",
+      "notesLabel": "Notes from check-in:"
     },
     "success": {
       "verified": "Check-in verified",
@@ -99,6 +104,7 @@
       "title": "Error",
       "message": "Failed to submit verification. Please try again."
     },
-    "badge": "{{count}} to review"
+    "badge": "{{count}} to review",
+    "tapToRetry": "Tap to retry"
   }
 }

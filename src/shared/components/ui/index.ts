@@ -1,4 +1,5 @@
 export { Button } from './Button';
+export { Text } from './Text';
 export { Input } from './Input';
 export { Card } from './Card';
 export { Modal } from './Modal';
@@ -10,7 +11,7 @@ export { Badge } from './Badge';
 export { Icon, ROLE_ICONS, STATE_ICONS, ACTION_ICONS, COMMITMENT_ICONS } from './Icon';
 export { Avatar } from './Avatar';
 export { IconButton } from './IconButton';
-export { Skeleton, SkeletonText, SkeletonCard, SkeletonListItem, SkeletonStats } from './Skeleton';
+export { Skeleton, SkeletonCard, SkeletonListItem, SkeletonStats } from './Skeleton';
 export { GradientCard, GradientCardLight } from './GradientCard';
 export { StatCard, StatsRow } from './StatCard';
 export { ProgressRing, ProgressRingMini, ProgressRingWithLabel } from './ProgressRing';

@@ -1,8 +1,8 @@
 {
   "title": "Participar como Apoiador",
   "loading": "Carregando convite...",
-  "invitedBy": "{{name}} convidou voce",
-  "duration": "Duracao",
+  "invitedBy": "{{name}} convidou você",
+  "duration": "Duração",
   "stakeAmount": "Valor em Jogo",
   "ifBroken": "Se o compromisso for quebrado",
   "toCharity": "para caridade",
@@ -10,7 +10,7 @@
   "remainingUses": "{{count}} vagas restantes",
   "joinAsSupporter": "Participar como Apoiador",
   "signUpToJoin": "Cadastre-se para Participar",
-  "alreadyHaveAccount": "Ja tem uma conta?",
+  "alreadyHaveAccount": "Já tem uma conta?",
   "login": "Entrar",
   "roles": {
     "observer": "Observador",
@@ -18,27 +18,27 @@
     "verifier": "Verificador"
   },
   "roleDescriptions": {
-    "observer": "Voce pode ver o progresso e mostrar seu apoio pelo app.",
-    "encourager": "Voce pode enviar mensagens de incentivo e reagir aos check-ins.",
-    "verifier": "Voce pode verificar check-ins e ajudar a garantir a responsabilidade."
+    "observer": "Você pode ver o progresso e mostrar seu apoio pelo app.",
+    "encourager": "Você pode enviar mensagens de incentivo e reagir aos check-ins.",
+    "verifier": "Você pode verificar check-ins e ajudar a garantir a responsabilidade."
   },
   "success": {
-    "title": "Voce Esta Dentro!",
-    "subtitle": "Voce agora esta apoiando o compromisso de {{name}}",
+    "title": "Você Está Dentro!",
+    "subtitle": "Você agora está apoiando o compromisso de {{name}}",
     "supportingAs": "Apoiando como {{role}}",
     "viewCommitment": "Ver Compromisso"
   },
   "errors": {
     "title": "Algo deu errado",
-    "invalidLink": "Este link de convite e invalido.",
-    "linkNotFound": "Este link de convite nao foi encontrado.",
+    "invalidLink": "Este link de convite é inválido.",
+    "linkNotFound": "Este link de convite não foi encontrado.",
     "linkExpired": "Este link de convite expirou.",
-    "linkFull": "Este link de convite atingiu o numero maximo de usos.",
-    "alreadySupporter": "Voce ja esta apoiando este compromisso.",
+    "linkFull": "Este link de convite atingiu o número máximo de usos.",
+    "alreadySupporter": "Você já está apoiando este compromisso.",
     "claimFailed": "Falha ao participar. Por favor, tente novamente."
   },
   "shareableLink": {
-    "title": "Link Compartilhavel",
+    "title": "Link Compartilhável",
     "generate": "Gerar Link",
     "copy": "Copiar Link",
     "copied": "Link copiado!",
@@ -48,8 +48,8 @@
     "expires": "Expira em {{date}}",
     "deactivate": "Desativar Link",
     "deactivated": "Link desativado",
-    "selectRole": "Selecione a funcao para novos apoiadores",
-    "maxUses": "Maximo de usos (opcional)",
+    "selectRole": "Selecione a função para novos apoiadores",
+    "maxUses": "Máximo de usos (opcional)",
     "maxUsesHint": "Deixe vazio para ilimitado"
   },
   "custodian": {

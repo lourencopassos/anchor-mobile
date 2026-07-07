@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, ActivityIndicator, Text } from 'react-native';
+import { colors } from '@config/colors';
 
 interface LoadingSpinnerProps {
   size?: 'small' | 'large';
@@ -10,7 +11,7 @@ interface LoadingSpinnerProps {
 
 export function LoadingSpinner({
   size = 'large',
-  color = '#4CAF50',
+  color = colors.primary.DEFAULT,
   message,
   fullScreen = false,
 }: LoadingSpinnerProps) {

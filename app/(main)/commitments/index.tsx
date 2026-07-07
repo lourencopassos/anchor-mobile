@@ -6,7 +6,6 @@ import {
   ScrollView,
   Pressable,
   RefreshControl,
-  ActivityIndicator,
   StyleSheet,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -22,7 +21,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeScreen } from '@/shared/components/layout/SafeScreen';
 import { EmptyState } from '@/shared/components/feedback/EmptyState';
-import { LoadingSpinner } from '@/shared/components/ui/LoadingSpinner';
+import { SkeletonCard } from '@/shared/components/ui/Skeleton';
 import { Button } from '@/shared/components/ui/Button';
 import { Icon } from '@/shared/components/ui/Icon';
 import { Avatar } from '@/shared/components/ui/Avatar';
@@ -261,8 +260,10 @@ function MineTab({
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
-        <LoadingSpinner size="large" />
+      <View style={{ paddingTop: 16, gap: 12 }}>
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard />
       </View>
     );
   }
@@ -364,8 +365,10 @@ function SupportingTab({
 
   if (isLoading && !data) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={COLORS.teal} />
+      <View style={{ paddingTop: 16, gap: 12 }}>
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard />
       </View>
     );
   }
@@ -465,8 +468,10 @@ function CustodianTab() {
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
-        <LoadingSpinner size="large" />
+      <View style={{ paddingTop: 16, gap: 12 }}>
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard />
       </View>
     );
   }

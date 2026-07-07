@@ -20,16 +20,16 @@ interface FutureCommitmentHeroProps {
 
 const COLORS = {
   gradient: {
-    start: '#EEF2FF',
-    end: '#E0E7FF',
+    start: '#F0F6F8',
+    end: '#D9E8EC',
   },
-  primary: '#6366F1',
-  primaryDark: '#4F46E5',
-  accent: '#818CF8',
+  primary: '#4A7C8C',
+  primaryDark: '#3D6673',
+  accent: '#4A7C8C',
   text: {
-    primary: '#1E1B4B',
-    secondary: '#4338CA',
-    muted: '#6366F1',
+    primary: '#30505A',
+    secondary: '#3D6673',
+    muted: '#4A7C8C',
   },
 };
 

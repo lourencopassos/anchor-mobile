@@ -23,25 +23,25 @@ const VARIANTS = {
     iconColor: '#374151',
   },
   filled: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#2D5A4A',
     pressedBackground: '#43A047',
     iconColor: '#FFFFFF',
   },
   outline: {
     backgroundColor: 'transparent',
     pressedBackground: 'rgba(76, 175, 80, 0.1)',
-    iconColor: '#4CAF50',
+    iconColor: '#2D5A4A',
     borderWidth: 1,
-    borderColor: '#4CAF50',
+    borderColor: '#2D5A4A',
   },
   danger: {
     backgroundColor: 'transparent',
     pressedBackground: 'rgba(239, 68, 68, 0.1)',
-    iconColor: '#EF4444',
+    iconColor: '#B54548',
   },
   'danger-filled': {
-    backgroundColor: '#EF4444',
-    pressedBackground: '#DC2626',
+    backgroundColor: '#B54548',
+    pressedBackground: '#9A3A3D',
     iconColor: '#FFFFFF',
   },
 } as const;

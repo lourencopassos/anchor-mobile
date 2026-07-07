@@ -230,7 +230,7 @@ export function TodaysFocusCard({
                 <Icon name="wallet-outline" size="sm" color="#D4A574" />
               </View>
               <Text style={styles.infoTextHighlight}>
-                {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('common.staked')}
+                {formatCurrency(commitment.stakeAmountCents ?? 0)} {t('staked', { ns: 'common' })}
               </Text>
             </View>
             {streak > 0 && !hasCheckedIn && (

@@ -141,8 +141,8 @@ export default function SettlementDetailScreen() {
       <SafeScreen>
         <Header title={t('settlements.detail.title')} showBack />
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>Failed to load settlement details</Text>
-          <Button title="Retry" onPress={() => refetch()} variant="outline" />
+          <Text style={styles.errorText}>{t('settlements.detail.loadError')}</Text>
+          <Button title={t('retry', { ns: 'common' })} onPress={() => refetch()} variant="outline" />
         </View>
       </SafeScreen>
     );
@@ -188,7 +188,7 @@ export default function SettlementDetailScreen() {
             </View>
 
             <Text style={styles.recipientName}>
-              {settlement.recipientDisplayName || 'Unknown Recipient'}
+              {settlement.recipientDisplayName || t('settlements.detail.unknownRecipient')}
             </Text>
 
             <View style={styles.amountContainer}>
@@ -350,7 +350,7 @@ export default function SettlementDetailScreen() {
             style={[styles.input, styles.textArea]}
             value={completionNotes}
             onChangeText={setCompletionNotes}
-            placeholder="Add any notes"
+            placeholder={t('settlements.actions.notesPlaceholder')}
             placeholderTextColor={COLORS.neutral400}
             multiline
             numberOfLines={3}
@@ -358,7 +358,7 @@ export default function SettlementDetailScreen() {
 
           <View style={styles.modalButtons}>
             <Button
-              title="Cancel"
+              title={t('cancel', { ns: 'common' })}
               variant="ghost"
               onPress={() => setShowCompleteModal(false)}
               className="flex-1"
@@ -400,7 +400,7 @@ export default function SettlementDetailScreen() {
 
           <View style={styles.modalButtons}>
             <Button
-              title="Cancel"
+              title={t('cancel', { ns: 'common' })}
               variant="ghost"
               onPress={() => setShowFailModal(false)}
               className="flex-1"
@@ -538,7 +538,7 @@ function getInitials(name?: string): string {
 }
 
 function getAvatarColor(seed: string): string {
-  const colors = ['#4A7C8C', '#87A878', '#B87333', '#6366f1', '#ec4899', '#8b5cf6'];
+  const colors = ['#4A7C8C', '#87A878', '#B87333', '#4A7C8C', '#ec4899', '#87A878'];
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = seed.charCodeAt(i) + ((hash << 5) - hash);

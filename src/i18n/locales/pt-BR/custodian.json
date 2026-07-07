@@ -1,5 +1,5 @@
 {
-  "title": "Custodiante",
+  "title": "Responsável",
   "summary": {
     "pendingDeposits": "Depósitos Pendentes",
     "pendingSettlements": "Pagamentos Pendentes",
@@ -13,7 +13,7 @@
   "deposits": {
     "title": "Depósitos Pendentes",
     "empty": "Nenhum depósito pendente",
-    "emptyDescription": "Você verá depósitos aqui quando usuários criarem compromissos com você como custodiante.",
+    "emptyDescription": "Você verá depósitos aqui quando usuários criarem compromissos com você como responsável.",
     "status": {
       "awaitingPayment": "Aguardando Pagamento",
       "paymentMarked": "Pagamento Marcado",
@@ -31,8 +31,8 @@
       "creatorNotes": "Notas do Criador",
       "creatorReference": "Referência",
       "supporters": "Apoiadores",
-      "supporterCount_one": "{{count}} apoiador",
-      "supporterCount_other": "{{count}} apoiadores",
+      "supporterCount": "{{count}} apoiador",
+      "supporterCount_plural": "{{count}} apoiadores",
       "perSupporter": "cada um recebe",
       "noSupporters": "Nenhum apoiador ainda",
       "distribution": "Distribuição",
@@ -84,6 +84,8 @@
     },
     "detail": {
       "title": "Detalhes do Pagamento",
+      "loadError": "Falha ao carregar os detalhes do pagamento",
+      "unknownRecipient": "Destinatário desconhecido",
       "recipient": "Destinatário",
       "amount": "Valor",
       "payoutDetails": "Detalhes do Pagamento",
@@ -114,25 +116,25 @@
   },
   "creatorDeposit": {
     "title": "Depósito Necessário",
-    "description": "Seu compromisso requer um depósito a ser confirmado pelo seu custodiante.",
+    "description": "Seu compromisso requer um depósito a ser confirmado pelo seu responsável.",
     "status": {
       "awaitingPayment": "Aguardando seu pagamento",
-      "paymentMarked": "Aguardando confirmação do custodiante",
+      "paymentMarked": "Aguardando confirmação do responsável",
       "confirmed": "Depósito confirmado - compromisso ativo!",
       "rejected": "Depósito rejeitado"
     },
     "payTo": "Pagar para",
     "amount": "Valor",
     "pixKey": "Chave PIX",
-    "instructions": "Transfira o valor acima para seu custodiante e depois marque como pago.",
+    "instructions": "Transfira o valor acima para seu responsável e depois marque como pago.",
     "markPaid": "Eu Fiz o Pagamento",
     "markPaidTitle": "Confirmar Pagamento",
     "markPaidMessage": "Você enviou {{amount}} para {{custodian}}?",
     "markPaidButton": "Sim, Eu Paguei",
     "referencePlaceholder": "ID da Transação (opcional)",
-    "notesPlaceholder": "Notas para o custodiante (opcional)",
-    "rejectedMessage": "Seu custodiante rejeitou o depósito. Motivo: {{reason}}",
-    "contactCustodian": "Entre em contato com seu custodiante para mais informações.",
+    "notesPlaceholder": "Notas para o responsável (opcional)",
+    "rejectedMessage": "Seu responsável rejeitou o depósito. Motivo: {{reason}}",
+    "contactCustodian": "Entre em contato com seu responsável para mais informações.",
     "loadError": "Falha ao carregar status do depósito",
     "retry": "Tentar novamente",
     "redirecting": "Redirecionando para o compromisso...",
@@ -140,14 +142,14 @@
     "cancel": "Cancelar"
   },
   "wizard": {
-    "stepCustodian": "Custodiante",
-    "selectCustodian": "Selecionar um Custodiante",
-    "custodianDescription": "Um custodiante irá guardar sua aposta e gerenciar pagamentos manualmente. Isso é opcional.",
+    "stepCustodian": "Responsável",
+    "selectCustodian": "Selecionar um Responsável",
+    "custodianDescription": "Um responsável irá guardar sua aposta e gerenciar pagamentos manualmente. Isso é opcional.",
     "searchPlaceholder": "Buscar por email",
-    "noCustodian": "Sem custodiante (automático)",
-    "selectedCustodian": "Custodiante Selecionado",
+    "noCustodian": "Sem responsável (automático)",
+    "selectedCustodian": "Responsável Selecionado",
     "remove": "Remover",
-    "custodianInfo": "Seu custodiante precisará confirmar o recebimento do seu depósito antes que seu compromisso se torne ativo.",
+    "custodianInfo": "Seu responsável precisará confirmar o recebimento do seu depósito antes que seu compromisso se torne ativo.",
     "skipHint": "Ainda não tem um responsável pelo dinheiro? Você pode pular e atribuir ou convidar alguém depois na página do compromisso."
   }
 }
